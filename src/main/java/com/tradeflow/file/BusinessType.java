@@ -1,0 +1,1 @@
+package com.tradeflow.file; public enum BusinessType { CUSTOMER, QUOTATION, SAMPLE, ORDER_PI, ORDER_CONTRACT, PAYMENT, COST, PRODUCTION, SHIPPING, OTHER }
