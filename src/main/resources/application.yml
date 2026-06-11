@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: tradeflow-server
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/tradeflow}
+    username: ${DB_USERNAME:tradeflow}
+    password: ${DB_PASSWORD:tradeflow}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+server:
+  port: ${SERVER_PORT:8080}
+tradeflow:
+  jwt:
+    secret: ${JWT_SECRET:change-this-development-secret-change-this-development-secret}
+    expiration-minutes: ${JWT_EXPIRATION_MINUTES:720}
+  minio:
+    endpoint: ${MINIO_ENDPOINT:http://localhost:9000}
+    access-key: ${MINIO_ACCESS_KEY:minioadmin}
+    secret-key: ${MINIO_SECRET_KEY:minioadmin}
+    bucket: ${MINIO_BUCKET:tradeflow}
+    region: ${MINIO_REGION:us-east-1}
+    use-ssl: ${MINIO_USE_SSL:false}
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
